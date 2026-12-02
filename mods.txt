@@ -16,6 +16,8 @@
 #  NOTE: every mod must be built for the SAME Minecraft version (1.21.1) as the
 #  server, and add-ons (e.g. Cobblemon extensions) must match the base mod's version.
 #
+#  Changing this list = cut a new release (see README); the release's .mrpack is built from it.
+#
 #  You do NOT list Fabric API or FabricProxy-Lite here — the setup always installs
 #  those automatically (they're required plumbing).
 # ============================================================
@@ -26,7 +28,6 @@ https://cdn.modrinth.com/data/MdwFAVRL/versions/kF7CvxTo/Cobblemon-fabric-1.7.3%
 # --- Popular add-ons: delete the leading "# " on the LINK line to enable one ---
 # Simple Voice Chat (proximity voice — server + client):
 # https://cdn.modrinth.com/data/9eGKb6K1/versions/IttovdN3/voicechat-fabric-1.21.1-2.6.20.jar
-# Lithium (server performance):
-# https://cdn.modrinth.com/data/gvQqBUqZ/versions/N08Z8wog/lithium-fabric-0.15.4%2Bmc1.21.1.jar
-# FerriteCore (lower memory use):
-# https://cdn.modrinth.com/data/uXXizFIs/versions/sOzRw3CG/ferritecore-7.0.3-fabric.jar
+# Lithium (server performance) and FerriteCore (lower memory use) — on by default:
+https://cdn.modrinth.com/data/gvQqBUqZ/versions/N08Z8wog/lithium-fabric-0.15.4%2Bmc1.21.1.jar
+https://cdn.modrinth.com/data/uXXizFIs/versions/sOzRw3CG/ferritecore-7.0.3-fabric.jar

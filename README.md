@@ -228,6 +228,27 @@ contains secrets or Mojang's `server.jar` (which must not be redistributed).
 
 ---
 
+## 📦 Modpack (Modrinth App / Prism)
+
+Every release has a `.mrpack` file (`fabric-connect-server-<tag>.mrpack`) on the
+[Releases page](https://github.com/WillGITCode/fabric-connect-server/releases), built from `mods.txt`,
+`mods-client.txt` and `versions.env`.
+
+**Import it (friends):**
+- **Modrinth App:** *Add instance → Import from file* (or drag the `.mrpack` in) → Play.
+- **Prism Launcher:** *Add Instance → Import* → pick the downloaded `.mrpack` → Play.
+
+Then **Multiplayer → Add Server →** the host's address. Client-only mods (Sodium) are included; the
+server-side plumbing (FabricProxy-Lite) is marked client-unsupported, so launchers skip it.
+
+**Cut a release (maintainer):**
+1. Edit `mods.txt` / `mods-client.txt` / `versions.env`, commit and merge to `main`.
+2. Tag and push: `git tag v1.1.0 && git push origin v1.1.0` (the first pack release is `v1.1.0`).
+3. The *release-mrpack* GitHub Action runs `scripts/build-mrpack v1.1.0` and attaches the pack to the release
+   (it creates the release if none exists). To build locally: `scripts/build-mrpack v0.0.0-test` (needs `curl`, `jq`, `zip`).
+
+---
+
 ## License & third-party software
 
 This project is open source under the [MIT License](LICENSE). It's **only scripts and docs — it bundles
