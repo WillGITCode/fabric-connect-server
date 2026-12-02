@@ -19,20 +19,18 @@ set -euo pipefail
 # Where this script (and mods.txt, scripts/, templates/) live.
 SELF="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 MODS_LIST="$SELF/mods.txt"
+# shellcheck source=versions.env
+. "$SELF/versions.env"
 
 # ---------- settings (safe to edit) -------------------------
 BASE_DIR="${1:-$HOME/Desktop/ModdedServer}"
 ENDPOINT_PREFIX="mc"            # public address will be  <prefix>-xxxxxx.play.minekube.net
-MC_VERSION="1.21.1"
-FABRIC_LOADER="0.19.3"
-FABRIC_INSTALLER="1.1.1"
-GATE_VERSION="0.68.26"
+# MC_VERSION, FABRIC_LOADER, FABRIC_INSTALLER, GATE_VERSION and the Fabric API /
+# FabricProxy-Lite pins live in versions.env
 
 # ---------- pinned "plumbing" downloads (always installed) --
 FABRIC_INSTALLER_URL="https://maven.fabricmc.net/net/fabricmc/fabric-installer/${FABRIC_INSTALLER}/fabric-installer-${FABRIC_INSTALLER}.jar"
 SERVER_JAR_URL="https://piston-data.mojang.com/v1/objects/59353fb40c36d304f2035d51e7d6e6baa98dc05c/server.jar"
-FABRIC_API_URL="https://cdn.modrinth.com/data/P7dR8mSH/versions/FHknjVVa/fabric-api-0.116.13%2B1.21.1.jar"
-FABRICPROXY_URL="https://cdn.modrinth.com/data/8dI2tmqs/versions/KqB3UA0q/FabricProxy-Lite-2.10.1.jar"
 
 # ---------- derived -----------------------------------------
 case "$(uname -m)" in
@@ -156,8 +154,8 @@ render "$SELF/templates/FabricProxy-Lite.toml" "$FABRIC_DIR/config/FabricProxy-L
 
 # ---------- mods --------------------------------------------
 echo "🧩  Required plumbing mods"
-dl "$FABRIC_API_URL"   "$FABRIC_DIR/mods/fabric-api-0.116.13+1.21.1.jar"
-dl "$FABRICPROXY_URL"  "$FABRIC_DIR/mods/FabricProxy-Lite-2.10.1.jar"
+dl "$FABRIC_API_URL"   "$FABRIC_DIR/mods/fabric-api-${FABRIC_API_VERSION}.jar"
+dl "$FABRICPROXY_URL"  "$FABRIC_DIR/mods/FabricProxy-Lite-${FABRICPROXY_VERSION}.jar"
 echo "🧩  Gameplay mods (from mods.txt)"
 install_mods_from_list "$MODS_LIST" "$FABRIC_DIR/mods"
 

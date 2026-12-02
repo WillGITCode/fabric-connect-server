@@ -16,16 +16,15 @@ set -euo pipefail
 
 SELF="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 MODS_LIST="$SELF/mods.txt"
+# shellcheck source=versions.env
+. "$SELF/versions.env"
 
 # ---------- settings (safe to edit) -------------------------
 PROFILE_NAME="Modded"                    # name shown in the launcher's profile picker
 CLIENT_DIR="$HOME/Desktop/ModdedClient"  # isolated game dir (own mods/worlds)
-MC_VERSION="1.21.1"
-FABRIC_LOADER="0.19.3"
-FABRIC_INSTALLER="1.1.1"
+# Pinned versions (MC_VERSION, FABRIC_LOADER, ...) live in versions.env
 
 FABRIC_INSTALLER_URL="https://maven.fabricmc.net/net/fabricmc/fabric-installer/${FABRIC_INSTALLER}/fabric-installer-${FABRIC_INSTALLER}.jar"
-FABRIC_API_URL="https://cdn.modrinth.com/data/P7dR8mSH/versions/FHknjVVa/fabric-api-0.116.13%2B1.21.1.jar"
 
 MC_DIR="$HOME/Library/Application Support/minecraft"
 PROFILES_JSON="$MC_DIR/launcher_profiles.json"
@@ -100,7 +99,7 @@ echo "   ✓ $VERSION_ID installed"
 
 # ---------- 2. mods (same as server, isolated dir) ----------
 echo "🧩  Required plumbing mod"
-dl "$FABRIC_API_URL" "$CLIENT_DIR/mods/fabric-api-0.116.13+1.21.1.jar"
+dl "$FABRIC_API_URL" "$CLIENT_DIR/mods/fabric-api-${FABRIC_API_VERSION}.jar"
 echo "🧩  Gameplay mods (from mods.txt) → $CLIENT_DIR/mods"
 install_mods_from_list "$MODS_LIST" "$CLIENT_DIR/mods"
 echo "🧩  Client-only mods (from mods-client.txt)"
