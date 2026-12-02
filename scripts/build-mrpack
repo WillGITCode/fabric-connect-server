@@ -1,0 +1,48 @@
+#!/bin/bash
+# Build a Modrinth modpack (.mrpack) from mods.txt, mods-client.txt and versions.env.
+# Usage: scripts/build-mrpack <tag>   ->  fabric-connect-server-<tag>.mrpack in the current dir
+# Needs: bash, curl, jq, zip, sha1sum/sha512sum (or shasum).
+set -euo pipefail
+
+TAG="${1:?usage: build-mrpack <tag>}"
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+OUT="$PWD/fabric-connect-server-${TAG}.mrpack"
+# shellcheck disable=SC1091 # versions.env is plain VAR=value; checked without -x
+. "$ROOT/versions.env"
+
+for t in curl jq zip; do command -v "$t" >/dev/null || { echo "missing tool: $t" >&2; exit 1; }; done
+if command -v sha1sum >/dev/null; then H1() { sha1sum "$1" | cut -d' ' -f1; }; H512() { sha512sum "$1" | cut -d' ' -f1; }
+else H1() { shasum -a 1 "$1" | cut -d' ' -f1; }; H512() { shasum -a 512 "$1" | cut -d' ' -f1; }; fi
+
+WORK="$(mktemp -d)"; trap 'rm -rf "$WORK"' EXIT
+ENTRIES="$WORK/entries.jsonl"; : > "$ENTRIES"
+
+# add <url> <client-env> <server-env>
+add() {
+  local url="$1" client="$2" server="$3" base fname tmp
+  base="$(basename "$url")"
+  fname="$(printf '%b' "${base//%/\\x}")"   # url-decode (%2B -> +)
+  tmp="$WORK/$fname"
+  echo "↓ $fname" >&2
+  curl -fSL --retry 3 -s -o "$tmp" "$url"
+  jq -cn --arg path "mods/$fname" --arg sha1 "$(H1 "$tmp")" --arg sha512 "$(H512 "$tmp")" \
+    --arg url "$url" --argjson size "$(wc -c < "$tmp")" --arg c "$client" --arg s "$server" \
+    '{path:$path, hashes:{sha1:$sha1, sha512:$sha512}, env:{client:$c, server:$s}, downloads:[$url], fileSize:$size}' >> "$ENTRIES"
+}
+
+# urls_in <list-file>: one URL per line, comments stripped
+urls_in() { sed -e 's/#.*//' -e 's/[[:space:]]//g' "$1" | grep -v '^$' || true; }
+
+add "$FABRIC_API_URL" required required
+add "$FABRICPROXY_URL" unsupported required
+while IFS= read -r u; do add "$u" required required; done < <(urls_in "$ROOT/mods.txt")
+while IFS= read -r u; do add "$u" required unsupported; done < <(urls_in "$ROOT/mods-client.txt")
+
+mkdir -p "$WORK/pack"
+jq -s --arg name "fabric-connect-server" --arg ver "$TAG" --arg mc "$MC_VERSION" --arg fl "$FABRIC_LOADER" \
+  '{formatVersion:1, game:"minecraft", versionId:$ver, name:$name, files:., dependencies:{minecraft:$mc, "fabric-loader":$fl}}' \
+  "$ENTRIES" > "$WORK/pack/modrinth.index.json"
+
+rm -f "$OUT"
+(cd "$WORK/pack" && zip -qr "$OUT" modrinth.index.json)
+echo "✅ $OUT" >&2
