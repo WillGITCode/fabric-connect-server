@@ -7,6 +7,7 @@ set -euo pipefail
 TAG="${1:?usage: build-mrpack <tag>}"
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 OUT="$PWD/fabric-connect-server-${TAG}.mrpack"
+# shellcheck disable=SC1091 # versions.env is plain VAR=value; checked without -x
 . "$ROOT/versions.env"
 
 for t in curl jq zip; do command -v "$t" >/dev/null || { echo "missing tool: $t" >&2; exit 1; }; done

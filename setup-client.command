@@ -16,7 +16,8 @@ set -euo pipefail
 
 SELF="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 MODS_LIST="$SELF/mods.txt"
-# shellcheck source=versions.env
+# shellcheck disable=SC1091 # versions.env is plain VAR=value; checked without -x
+# shellcheck disable=SC1091 # versions.env is plain VAR=value; checked without -x
 . "$SELF/versions.env"
 
 # ---------- settings (safe to edit) -------------------------
