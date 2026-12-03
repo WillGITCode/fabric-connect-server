@@ -249,6 +249,8 @@ server-side plumbing (FabricProxy-Lite) is marked client-unsupported, so launche
 
 ---
 
+Contributing? See [`CODING_STANDARDS.md`](CODING_STANDARDS.md).
+
 ## License & third-party software
 
 This project is open source under the [MIT License](LICENSE). It's **only scripts and docs — it bundles
