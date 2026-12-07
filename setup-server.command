@@ -27,7 +27,7 @@ MODS_LIST="$SELF/mods.txt"
 BASE_DIR="${1:-$HOME/Desktop/ModdedServer}"
 ENDPOINT_PREFIX="mc"            # public address will be  <prefix>-xxxxxx.play.minekube.net
 # MC_VERSION, FABRIC_LOADER, FABRIC_INSTALLER, GATE_VERSION and the Fabric API /
-# FabricProxy-Lite pins live in versions.env
+# FabricProxy-Lite and CrossStitch pins live in versions.env
 
 # ---------- pinned "plumbing" downloads (always installed) --
 FABRIC_INSTALLER_URL="https://maven.fabricmc.net/net/fabricmc/fabric-installer/${FABRIC_INSTALLER}/fabric-installer-${FABRIC_INSTALLER}.jar"
@@ -157,6 +157,7 @@ render "$SELF/templates/FabricProxy-Lite.toml" "$FABRIC_DIR/config/FabricProxy-L
 echo "🧩  Required plumbing mods"
 dl "$FABRIC_API_URL"   "$FABRIC_DIR/mods/fabric-api-${FABRIC_API_VERSION}.jar"
 dl "$FABRICPROXY_URL"  "$FABRIC_DIR/mods/FabricProxy-Lite-${FABRICPROXY_VERSION}.jar"
+dl "$CROSSSTITCH_URL"  "$FABRIC_DIR/mods/crossstitch-${CROSSSTITCH_VERSION}.jar"
 echo "🧩  Gameplay mods (from mods.txt)"
 install_mods_from_list "$MODS_LIST" "$FABRIC_DIR/mods"
 

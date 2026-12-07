@@ -35,6 +35,7 @@ urls_in() { sed -e 's/#.*//' -e 's/[[:space:]]//g' "$1" | grep -v '^$' || true; 
 
 add "$FABRIC_API_URL" required required
 add "$FABRICPROXY_URL" unsupported required
+add "$CROSSSTITCH_URL" unsupported required
 while IFS= read -r u; do add "$u" required required; done < <(urls_in "$ROOT/mods.txt")
 while IFS= read -r u; do add "$u" required unsupported; done < <(urls_in "$ROOT/mods-client.txt")
 
