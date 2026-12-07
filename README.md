@@ -54,8 +54,9 @@ Change either list two ways:
   (Modrinth → Versions → right-click the 1.21.1 Fabric file → Copy Link), then re-run setup.
   Remove one by deleting its line and its `.jar`.
 
-**Fabric API** and **FabricProxy-Lite** are installed automatically — Fabric API is required by most
-mods, and FabricProxy-Lite is what lets the server accept players coming through the proxy. Leave both out of the lists.
+**Fabric API**, **FabricProxy-Lite** and **CrossStitch** are installed automatically — Fabric API is required by most
+mods, and FabricProxy-Lite is what lets the server accept players coming through the proxy, and CrossStitch lets Gate pass on Cobblemon's op-only command types
+(Gate cannot decode them and kicks ops without it). Leave them out of the lists.
 
 Popular add-ons to try (must be built for MC 1.21.1): Simple Voice Chat, Cobbreeding, Mega Showdown, Radical Cobblemon Trainers.
 
@@ -89,6 +90,7 @@ need **Terminal.app** (open it and `cd` into your folder).
 **C. Mods** → into a `mods` subfolder. From Modrinth, grab each mod's **1.21.1 Fabric** file:
 - [Fabric API](https://modrinth.com/mod/fabric-api) — needed by most mods
 - [FabricProxy-Lite](https://modrinth.com/mod/fabricproxy-lite) — lets the server accept players coming through the proxy
+- [CrossStitch](https://modrinth.com/mod/crossstitch) — lets Gate forward commands that use modded argument types (Gate cannot decode Cobblemon's op-only command types, so ops get kicked without it; Homelab #210)
 - [Cobblemon](https://modrinth.com/mod/cobblemon) — the demo mod (swap for anything)
 
 **D. First run + EULA** — in Terminal, inside the server folder:
@@ -179,6 +181,7 @@ and back). `localhost:25565` and genuinely remote players are stable.
 | Fabric loader / installer | 0.19.3 / 1.1.1 |
 | Fabric API | 0.116.13+1.21.1 |
 | FabricProxy-Lite | 2.10.1 |
+| CrossStitch (server-only) | 0.1.6 |
 | Gate | 0.68.26 |
 | Cobblemon (demo, both) | 1.7.3+1.21.1 |
 | Sodium (demo, client-only) | 0.8.12+mc1.21.1 |
@@ -239,7 +242,7 @@ Every release has a `.mrpack` file (`fabric-connect-server-<tag>.mrpack`) on the
 - **Prism Launcher:** *Add Instance → Import* → pick the downloaded `.mrpack` → Play.
 
 Then **Multiplayer → Add Server →** the host's address. Client-only mods (Sodium) are included; the
-server-side plumbing (FabricProxy-Lite) is marked client-unsupported, so launchers skip it.
+server-side plumbing (FabricProxy-Lite, CrossStitch) is marked client-unsupported, so launchers skip it.
 
 **Cut a release (maintainer):**
 1. Edit `mods.txt` / `mods-client.txt` / `versions.env`, commit and merge to `main`.
@@ -259,5 +262,5 @@ license and never redistributed here:
 
 - **Minecraft server** (Mojang) — proprietary. Using it means accepting the
   [Minecraft EULA](https://www.minecraft.net/eula); the setup writes `eula=true` on your behalf.
-- **Fabric** loader/API — Apache-2.0. **Gate**, **FabricProxy-Lite**, and any **mods** you list —
+- **Fabric** loader/API — Apache-2.0. **CrossStitch** — MIT. **Gate**, **FabricProxy-Lite**, and any **mods** you list —
   each under its own license (see their pages).
