@@ -20,7 +20,7 @@ Rule of thumb: **simple, built on existing best practice.** Follow the linked gu
 
 9. **Pin every jar to a Modrinth version id** (a `cdn.modrinth.com/data/<project>/versions/<id>/...` URL), never "latest". *Why:* reproducible installs.
 10. **One place per pin:** plumbing versions live in `versions.env`; mods live in `mods.txt` / `mods-client.txt`. Scripts and docs read them, not copy them. *Why:* a bump touches one line.
-11. **Mod lists by side:** `mods.txt` = needed on server and clients; `mods-client.txt` = client-only. Never list Fabric API or FabricProxy-Lite there (installed from `versions.env`). *Why:* mismatched mods get players rejected as incompatible.
+11. **Mod lists by side:** `mods.txt` = needed on server and clients; `mods-client.txt` = client-only. Never list Fabric API, FabricProxy-Lite or CrossStitch there (installed from `versions.env`). *Why:* mismatched mods get players rejected as incompatible.
 12. Verify downloaded jars and re-download bad ones. *Why:* truncated downloads crash the server.
 
 ## Secrets and third-party software

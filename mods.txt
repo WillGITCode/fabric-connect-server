@@ -18,7 +18,7 @@
 #
 #  Changing this list = cut a new release (see README); the release's .mrpack is built from it.
 #
-#  You do NOT list Fabric API or FabricProxy-Lite here — the setup always installs
+#  You do NOT list Fabric API, FabricProxy-Lite or CrossStitch here — the setup always installs
 #  those automatically (they're required plumbing).
 # ============================================================
 

@@ -262,5 +262,5 @@ license and never redistributed here:
 
 - **Minecraft server** (Mojang) — proprietary. Using it means accepting the
   [Minecraft EULA](https://www.minecraft.net/eula); the setup writes `eula=true` on your behalf.
-- **Fabric** loader/API — Apache-2.0. **Gate**, **FabricProxy-Lite**, and any **mods** you list —
+- **Fabric** loader/API — Apache-2.0. **CrossStitch** — MIT. **Gate**, **FabricProxy-Lite**, and any **mods** you list —
   each under its own license (see their pages).
